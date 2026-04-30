@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오준식 | 컨설턴트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Noto Sans KR', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* 포인트 컬러 */
+    :root {
+      --green: #1DC078;
+      --green-dark: #17a367;
+      --green-light: #e8faf3;
+    }
+
+    .text-green { color: var(--green); }
+    .bg-green { background-color: var(--green); }
+    .border-green { border-color: var(--green); }
+
+    /* 그라디언트 텍스트 */
+    .gradient-text {
+      background: linear-gradient(135deg, #1DC078, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* 타이핑 커서 */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      color: var(--green);
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* 스크롤 애니메이션 */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 스킬 프로그레스 바 */
+    .skill-bar {
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 카드 호버 */
+    .project-card {
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(29,192,120,0.13), 0 4px 12px rgba(0,0,0,0.07);
+      border-color: rgba(29,192,120,0.35) !important;
+    }
+    .project-card .card-thumb {
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover .card-thumb {
+      transform: scale(1.05);
+    }
+    .project-overlay {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .skill-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    /* 토스트 */
+    #toast {
+      transform: translateY(120px);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #toast.show { transform: translateY(0); }
+
+    /* 네비 링크 액티브 */
+    .nav-link.active { color: var(--green); font-weight: 600; }
+
+    /* 스크롤바 */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+    /* 버튼 */
+    .btn-primary {
+      background-color: var(--green);
+      color: #fff;
+      transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(29,192,120,0.35);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      background-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+
+    /* Float animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+
+    /* Pulse dot */
+    .pulse-dot { animation: pulse-ring 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Filter btn */
+    .filter-btn {
+      transition: all 0.2s ease;
+      border: 1.5px solid #e2e8f0;
+      color: #64748b;
+    }
+    .filter-btn:hover { border-color: var(--green); color: var(--green); }
+    .filter-btn.active {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* Hero 배경 패턴 */
+    .hero-bg {
+      background-color: #f8fffe;
+      background-image:
+        radial-gradient(circle at 20% 40%, rgba(29,192,120,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 60%, rgba(14,165,233,0.06) 0%, transparent 50%);
+    }
+
+    /* 섹션 구분 */
+    .section-light { background-color: #ffffff; }
+    .section-gray { background-color: #f8fafc; }
+
+    /* 카드 기본 스타일 */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+
+    /* 태그 */
+    .tag {
+      background-color: #f1f5f9;
+      color: #475569;
+      border-radius: 6px;
+      font-size: 12px;
+      padding: 3px 8px;
+    }
+    .tag-green {
+      background-color: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    /* 네비 */
+    #navbar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    #navbar.scrolled {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-10 py-3.5 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="text-xl font-black gradient-text tracking-tight">오준식</a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7">
+        <li><a href="#hero" class="nav-link text-gray-500 hover:text-gray-900 transition-colors text-sm font-medium">홈</a></li>
+        <li><a href="#about" class="nav-link text-gray-500 hover:text-gray-900 transition-colors text-sm font-medium">소개</a></li>
+        <li><a href="#skills" class="nav-link text-gray-500 hover:text-gray-900 transition-colors text-sm font-medium">기술</a></li>
+        <li><a href="#projects" class="nav-link text-gray-500 hover:text-gray-900 transition-colors text-sm font-medium">프로젝트</a></li>
+        <li>
+          <a href="#contact" class="btn-primary px-4 py-2 rounded-lg text-sm font-semibold">연락하기</a>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="메뉴">
+        <span class="menu-bar w-5 h-0.5 bg-gray-600 block transition-all duration-300"></span>
+        <span class="menu-bar w-5 h-0.5 bg-gray-600 block transition-all duration-300"></span>
+        <span class="menu-bar w-5 h-0.5 bg-gray-600 block transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+      <ul class="flex flex-col px-6 py-4 gap-4">
+        <li><a href="#hero" class="mobile-nav text-gray-600 hover:text-green-600 transition-colors font-medium text-sm">홈</a></li>
+        <li><a href="#about" class="mobile-nav text-gray-600 hover:text-green-600 transition-colors font-medium text-sm">소개</a></li>
+        <li><a href="#skills" class="mobile-nav text-gray-600 hover:text-green-600 transition-colors font-medium text-sm">기술</a></li>
+        <li><a href="#projects" class="mobile-nav text-gray-600 hover:text-green-600 transition-colors font-medium text-sm">프로젝트</a></li>
+        <li><a href="#contact" class="mobile-nav text-gray-600 hover:text-green-600 transition-colors font-medium text-sm">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden">
+    <!-- 배경 장식 -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 -left-40 w-[500px] h-[500px] bg-green-100/60 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 -right-40 w-[400px] h-[400px] bg-sky-100/60 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-6 text-center">
+      <!-- 뱃지 -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-600 mb-8 shadow-sm">
+        <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+        컨설팅 문의 가능합니다
+      </div>
+
+      <!-- 메인 타이틀 -->
+      <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight tracking-tight text-gray-900">
+        안녕하세요,<br />저는 <span class="gradient-text">오준식</span>입니다
+      </h1>
+
+      <!-- 서브타이틀 타이핑 -->
+      <p class="text-xl md:text-2xl font-semibold text-gray-500 mb-6 h-10">
+        <span id="typing-text" class="typing-cursor text-green" style="color:var(--green)"></span>
+      </p>
+
+      <!-- 소개 -->
+      <p class="text-gray-500 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        비즈니스 문제를 분석하고 최적의 전략으로 가치를 만들어냅니다.<br />
+        데이터 기반의 인사이트로 의사결정을 돕습니다.
+      </p>
+
+      <!-- CTA 버튼 -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#projects" class="btn-primary px-8 py-3.5 rounded-xl font-semibold text-base shadow-md">
+          프로젝트 보기
+        </a>
+        <a href="#contact" class="btn-outline px-8 py-3.5 rounded-xl font-semibold text-base bg-white">
+          연락하기
+        </a>
+      </div>
+
+      <!-- 스크롤 다운 -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 float-anim">
+        <a href="#about" class="text-gray-300 hover:text-green-500 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="py-24 section-gray">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- 섹션 타이틀 -->
+      <div class="text-center mb-16 animate-on-scroll">
+        <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color:var(--green)">About Me</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">저를 소개합니다</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- 좌측: 아바타 + 통계 -->
+        <div class="flex flex-col items-center gap-8 animate-on-scroll">
+          <!-- 이니셜 아바타 -->
+          <div class="relative">
+            <div class="w-44 h-44 rounded-2xl flex items-center justify-center float-anim shadow-lg"
+                 style="background: linear-gradient(135deg, #1DC078, #0ea5e9)">
+              <span class="text-6xl font-black text-white">JS</span>
+            </div>
+            <div class="absolute -bottom-3 -right-3 w-11 h-11 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-md">
+              <span class="text-xl">💼</span>
+            </div>
+          </div>
+
+          <!-- 통계 카드 -->
+          <div class="grid grid-cols-3 gap-4 w-full">
+            <div class="card p-4 text-center">
+              <p class="text-3xl font-black gradient-text counter" data-target="5">0</p>
+              <p class="text-gray-400 text-xs mt-1">년 경력</p>
+            </div>
+            <div class="card p-4 text-center">
+              <p class="text-3xl font-black gradient-text counter" data-target="30">0</p>
+              <p class="text-gray-400 text-xs mt-1">프로젝트</p>
+            </div>
+            <div class="card p-4 text-center">
+              <p class="text-3xl font-black gradient-text counter" data-target="20">0</p>
+              <p class="text-gray-400 text-xs mt-1">고객사</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 텍스트 -->
+        <div class="animate-on-scroll">
+          <h3 class="text-2xl font-bold mb-4 text-gray-900">컨설턴트 오준식입니다</h3>
+          <p class="text-gray-500 leading-relaxed mb-6 text-base">
+            안녕하세요, 이름은 오준식, 컨설턴트로 일하는 중이야.<br /><br />
+            비즈니스 문제를 깊이 파고들어 실질적인 해결책을 찾는 것을 좋아합니다.
+            데이터와 논리를 기반으로 전략을 수립하고, 클라이언트와 함께 성장하는
+            과정에서 보람을 느낍니다.
+          </p>
+
+          <!-- 태그 -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="tag tag-green font-medium">전략 기획</span>
+            <span class="tag tag-green font-medium">데이터 분석</span>
+            <span class="tag tag-green font-medium">문제 해결</span>
+            <span class="tag font-medium">커뮤니케이션</span>
+            <span class="tag font-medium">프로젝트 관리</span>
+            <span class="tag font-medium">비즈니스 전략</span>
+          </div>
+
+          <button
+            id="resume-btn"
+            class="btn-primary px-6 py-3 rounded-xl font-semibold text-sm flex items-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            이력서 다운로드
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills" class="py-24 section-light">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- 섹션 타이틀 -->
+      <div class="text-center mb-16 animate-on-scroll">
+        <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color:var(--green)">Skills</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">기술 스택</h2>
+      </div>
+
+      <!-- 기술 카드 -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <!-- HTML -->
+        <div class="skill-card card p-6 animate-on-scroll">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 bg-orange-50 border border-orange-100 rounded-xl flex items-center justify-center text-xl">
+              🌐
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-sm">HTML</h3>
+              <p class="text-gray-400 text-xs">HyperText Markup Language</p>
+            </div>
+            <span class="ml-auto text-orange-500 font-bold text-sm">90%</span>
+          </div>
+          <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full" style="background: linear-gradient(90deg, #fb923c, #f97316)" data-width="90"></div>
+          </div>
+          <p class="text-gray-500 text-sm mt-4 leading-relaxed">시맨틱 마크업과 접근성을 고려한 구조적인 HTML 작성이 가능합니다.</p>
+        </div>
+
+        <!-- CSS -->
+        <div class="skill-card card p-6 animate-on-scroll">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-center text-xl">
+              🎨
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-sm">CSS</h3>
+              <p class="text-gray-400 text-xs">Cascading Style Sheets</p>
+            </div>
+            <span class="ml-auto text-blue-500 font-bold text-sm">85%</span>
+          </div>
+          <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full" style="background: linear-gradient(90deg, #60a5fa, #3b82f6)" data-width="85"></div>
+          </div>
+          <p class="text-gray-500 text-sm mt-4 leading-relaxed">Flexbox, Grid, 애니메이션을 활용한 반응형 UI 구현이 가능합니다.</p>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="skill-card card p-6 animate-on-scroll">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 bg-yellow-50 border border-yellow-100 rounded-xl flex items-center justify-center text-xl">
+              ⚡
+            </div>
+            <div>
+              <h3 class="font-bold text-gray-900 text-sm">JavaScript</h3>
+              <p class="text-gray-400 text-xs">ECMAScript / Vanilla JS</p>
+            </div>
+            <span class="ml-auto text-yellow-500 font-bold text-sm">80%</span>
+          </div>
+          <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div class="skill-bar h-full rounded-full" style="background: linear-gradient(90deg, #fbbf24, #f59e0b)" data-width="80"></div>
+          </div>
+          <p class="text-gray-500 text-sm mt-4 leading-relaxed">DOM 조작, 비동기 처리, API 연동 등 동적 웹 개발이 가능합니다.</p>
+        </div>
+      </div>
+
+      <!-- 소프트 스킬 -->
+      <div class="card p-8 animate-on-scroll" style="background:#f8fffe; border-color:#d1fae5">
+        <h3 class="text-base font-bold text-gray-900 mb-5">소프트 스킬</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <span class="tag tag-green font-medium">전략적 사고</span>
+          <span class="tag tag-green font-medium">데이터 분석</span>
+          <span class="tag font-medium">문제 해결</span>
+          <span class="tag font-medium">프레젠테이션</span>
+          <span class="tag font-medium">이해관계자 관리</span>
+          <span class="tag font-medium">프로젝트 관리</span>
+          <span class="tag font-medium">팀 협업</span>
+          <span class="tag font-medium">커뮤니케이션</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="py-24 section-gray">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- 섹션 타이틀 -->
+      <div class="text-center mb-10 animate-on-scroll">
+        <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color:var(--green)">Projects</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">프로젝트 & 포트폴리오</h2>
+      </div>
+
+      <!-- 필터 버튼 -->
+      <div class="flex justify-center gap-2.5 mb-12 animate-on-scroll">
+        <button class="filter-btn active px-5 py-2 bg-white rounded-full text-sm font-medium" data-filter="all">전체</button>
+        <button class="filter-btn px-5 py-2 bg-white rounded-full text-sm font-medium" data-filter="web">웹</button>
+        <button class="filter-btn px-5 py-2 bg-white rounded-full text-sm font-medium" data-filter="consulting">컨설팅</button>
+      </div>
+
+      <!-- 프로젝트 카드 그리드 -->
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 프로젝트 1 -->
+        <div class="project-card bg-white border border-gray-100 rounded-2xl overflow-hidden animate-on-scroll shadow-sm" data-category="web">
+          <div class="relative h-44 overflow-hidden" style="background: linear-gradient(135deg, #0ea5e9, #6366f1)">
+            <div class="card-thumb absolute inset-0 flex items-center justify-center">
+              <span class="text-5xl opacity-25">💻</span>
+            </div>
+            <div class="project-overlay absolute inset-0 bg-black/50 flex items-center justify-center">
+              <span class="px-4 py-2 border border-white/70 text-white text-sm rounded-full backdrop-blur-sm font-medium">자세히 보기</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-md text-white text-xs font-semibold">웹</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-gray-900 text-base mb-2">포트폴리오 웹사이트</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">개인 브랜드를 위한 모던 포트폴리오 웹사이트 개발. 반응형 디자인과 애니메이션 효과 구현.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Tailwind</span>
+            </div>
+            <div class="flex gap-4 pt-3 border-t border-gray-100">
+              <a href="#" class="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 transition-colors text-sm font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="flex items-center gap-1.5 hover:text-green-600 transition-colors text-sm font-medium" style="color:var(--green)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                라이브
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 2 -->
+        <div class="project-card bg-white border border-gray-100 rounded-2xl overflow-hidden animate-on-scroll shadow-sm" data-category="consulting">
+          <div class="relative h-44 overflow-hidden" style="background: linear-gradient(135deg, #a855f7, #ec4899)">
+            <div class="card-thumb absolute inset-0 flex items-center justify-center">
+              <span class="text-5xl opacity-25">📊</span>
+            </div>
+            <div class="project-overlay absolute inset-0 bg-black/50 flex items-center justify-center">
+              <span class="px-4 py-2 border border-white/70 text-white text-sm rounded-full backdrop-blur-sm font-medium">자세히 보기</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-md text-white text-xs font-semibold">컨설팅</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-gray-900 text-base mb-2">비즈니스 컨설팅 대시보드</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">클라이언트 KPI 추적 및 비즈니스 성과 분석을 위한 인터랙티브 대시보드 구축.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Chart.js</span>
+              <span class="tag">CSS</span>
+            </div>
+            <div class="flex gap-4 pt-3 border-t border-gray-100">
+              <a href="#" class="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 transition-colors text-sm font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="flex items-center gap-1.5 hover:text-green-600 transition-colors text-sm font-medium" style="color:var(--green)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                라이브
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 3 -->
+        <div class="project-card bg-white border border-gray-100 rounded-2xl overflow-hidden animate-on-scroll shadow-sm" data-category="web">
+          <div class="relative h-44 overflow-hidden" style="background: linear-gradient(135deg, #10b981, #059669)">
+            <div class="card-thumb absolute inset-0 flex items-center justify-center">
+              <span class="text-5xl opacity-25">📈</span>
+            </div>
+            <div class="project-overlay absolute inset-0 bg-black/50 flex items-center justify-center">
+              <span class="px-4 py-2 border border-white/70 text-white text-sm rounded-full backdrop-blur-sm font-medium">자세히 보기</span>
+            </div>
+            <div class="absolute top-3 right-3 px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-md text-white text-xs font-semibold">웹</div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-gray-900 text-base mb-2">데이터 분석 리포트 툴</h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-4">비즈니스 데이터를 시각화하고 자동 리포트를 생성하는 웹 기반 분석 도구 개발.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">D3.js</span>
+            </div>
+            <div class="flex gap-4 pt-3 border-t border-gray-100">
+              <a href="#" class="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 transition-colors text-sm font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="flex items-center gap-1.5 hover:text-green-600 transition-colors text-sm font-medium" style="color:var(--green)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                라이브
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="py-24 section-light">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- 섹션 타이틀 -->
+      <div class="text-center mb-16 animate-on-scroll">
+        <p class="text-sm font-semibold uppercase tracking-widest mb-3" style="color:var(--green)">Contact</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">연락하기</h2>
+        <p class="text-gray-500 mt-3 text-base">프로젝트나 협업에 대해 이야기 나눠봐요.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- 좌측: 연락처 정보 -->
+        <div class="flex flex-col gap-4 animate-on-scroll">
+          <!-- 이메일 카드 -->
+          <div class="card p-6 hover:border-green-200">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:var(--green-light)">
+                ✉️
+              </div>
+              <div class="flex-1">
+                <h3 class="font-semibold text-gray-900 mb-1 text-sm">이메일</h3>
+                <p class="text-sm mb-3" style="color:var(--green)">junsik@test.com</p>
+                <button
+                  id="copy-email"
+                  class="flex items-center gap-1.5 text-gray-400 hover:text-gray-700 transition-colors text-xs border border-gray-200 hover:border-gray-300 px-3 py-1.5 rounded-lg font-medium"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                  이메일 복사
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 위치 카드 -->
+          <div class="card p-6 hover:border-green-200">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:#eff6ff">
+                📍
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1 text-sm">위치</h3>
+                <p class="text-gray-600 text-sm">서울, 대한민국</p>
+                <p class="text-gray-400 text-xs mt-1">원격 업무 가능</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 소셜 링크 -->
+          <div class="card p-6">
+            <h3 class="font-semibold text-gray-900 mb-4 text-sm">소셜 링크</h3>
+            <div class="flex gap-3">
+              <a href="#" class="w-10 h-10 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center text-gray-500 hover:text-gray-800 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </a>
+              <a href="#" class="w-10 h-10 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 rounded-xl flex items-center justify-center text-gray-500 hover:text-blue-600 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 폼 -->
+        <div class="animate-on-scroll">
+          <form id="contact-form" class="card p-8 flex flex-col gap-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">이름 <span class="text-red-400">*</span></label>
+                <input
+                  id="form-name"
+                  type="text"
+                  placeholder="홍길동"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 transition-all text-sm"
+                  style="focus-ring-color: var(--green)"
+                  onfocus="this.style.borderColor='#1DC078'; this.style.boxShadow='0 0 0 3px rgba(29,192,120,0.1)'"
+                  onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1.5">이메일 <span class="text-red-400">*</span></label>
+                <input
+                  id="form-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none transition-all text-sm"
+                  onfocus="this.style.borderColor='#1DC078'; this.style.boxShadow='0 0 0 3px rgba(29,192,120,0.1)'"
+                  onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">제목</label>
+              <input
+                id="form-subject"
+                type="text"
+                placeholder="문의 제목을 입력해주세요"
+                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none transition-all text-sm"
+                onfocus="this.style.borderColor='#1DC078'; this.style.boxShadow='0 0 0 3px rgba(29,192,120,0.1)'"
+                onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">메시지 <span class="text-red-400">*</span></label>
+              <textarea
+                id="form-message"
+                rows="5"
+                placeholder="문의 내용을 자유롭게 작성해주세요..."
+                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none transition-all text-sm resize-none"
+                onfocus="this.style.borderColor='#1DC078'; this.style.boxShadow='0 0 0 3px rgba(29,192,120,0.1)'"
+                onblur="this.style.borderColor='#e2e8f0'; this.style.boxShadow='none'"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn-primary py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 text-sm"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+              메시지 전송
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-16 bg-gray-50 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="font-black text-lg mb-2 gradient-text">오준식</p>
+      <p class="text-gray-400 text-sm">© 2026 오준식. Made with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3.5 bg-white border border-gray-200 rounded-2xl shadow-xl min-w-[220px]">
+    <span id="toast-icon" class="text-lg">✅</span>
+    <span id="toast-msg" class="text-sm font-medium text-gray-800"></span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ─── 유틸 ────────────────────────────────────────────
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      document.getElementById('toast-icon').textContent = isError ? '❌' : '✅';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // ─── 네비게이션: 스크롤 시 그림자 적용 ─────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ─── 모바일 햄버거 메뉴 ──────────────────────────────
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden', !menuOpen);
+      const bars = menuBtn.querySelectorAll('.menu-bar');
+      if (menuOpen) {
+        bars[0].style.transform = 'rotate(45deg) translate(4px, 4px)';
+        bars[1].style.opacity = '0';
+        bars[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+      } else {
+        bars.forEach(b => { b.style.transform = ''; b.style.opacity = ''; });
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen = false;
+        const bars = menuBtn.querySelectorAll('.menu-bar');
+        bars.forEach(b => { b.style.transform = ''; b.style.opacity = ''; });
+      });
+    });
+
+    // ─── 스무스 스크롤 ───────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ─── 타이핑 애니메이션 ───────────────────────────────
+    const typingEl = document.getElementById('typing-text');
+    const texts = ['컨설턴트', '전략가', '문제 해결사', '비즈니스 파트너'];
+    let textIdx = 0, charIdx = 0, isDeleting = false;
+
+    function typeWriter() {
+      const current = texts[textIdx];
+      if (isDeleting) {
+        typingEl.textContent = current.slice(0, --charIdx);
+      } else {
+        typingEl.textContent = current.slice(0, ++charIdx);
+      }
+
+      let delay = isDeleting ? 80 : 130;
+      if (!isDeleting && charIdx === current.length) {
+        delay = 1800; isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        textIdx = (textIdx + 1) % texts.length;
+        delay = 400;
+      }
+      setTimeout(typeWriter, delay);
+    }
+    typeWriter();
+
+    // ─── Intersection Observer: 스크롤 애니메이션 ────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+    // ─── 스킬 프로그레스 바 ──────────────────────────────
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) skillObserver.observe(skillsSection);
+
+    // ─── 숫자 카운터 애니메이션 ──────────────────────────
+    function animateCounter(el, target, duration = 1800) {
+      let start = 0;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + '+';
+      };
+      requestAnimationFrame(step);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.counter').forEach(el => {
+            animateCounter(el, parseInt(el.dataset.target));
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    const aboutSection = document.getElementById('about');
+    if (aboutSection) counterObserver.observe(aboutSection);
+
+    // ─── 프로젝트 필터 ───────────────────────────────────
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('#projects-grid .project-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    // ─── 이메일 복사 ─────────────────────────────────────
+    document.getElementById('copy-email').addEventListener('click', () => {
+      navigator.clipboard.writeText('junsik@test.com')
+        .then(() => showToast('이메일이 복사되었습니다!'))
+        .catch(() => showToast('복사에 실패했습니다.', true));
+    });
+
+    // ─── 이력서 다운로드 ─────────────────────────────────
+    document.getElementById('resume-btn').addEventListener('click', () => {
+      showToast('이력서를 준비 중입니다. 곧 제공될 예정입니다!');
+    });
+
+    // ─── 연락처 폼 유효성 검사 ───────────────────────────
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('form-name').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const message = document.getElementById('form-message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) { showToast('이름을 입력해주세요.', true); return; }
+      if (!email || !emailRegex.test(email)) { showToast('올바른 이메일을 입력해주세요.', true); return; }
+      if (!message || message.length < 10) { showToast('메시지를 10자 이상 입력해주세요.', true); return; }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+
+      setTimeout(() => {
+        showToast('메시지가 성공적으로 전송되었습니다!');
+        e.target.reset();
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
+          메시지 전송
+        `;
+      }, 1200);
+    });
+
+    // ─── 활성 네비 링크 하이라이트 ───────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
